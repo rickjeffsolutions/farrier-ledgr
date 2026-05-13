@@ -1,0 +1,124 @@
+# farrier-ledgr/.gitignore
+# started from the standard node template then added all our junk
+# last updated by me at like 1am because Kowalski kept committing .env files AGAIN
+# see issue #88
+
+# ========================
+# deps
+# ========================
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ========================
+# build output
+# ========================
+dist/
+dist-ssr/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# ========================
+# env / secrets
+# sérieusement, ne commitez PAS ces fichiers
+# ========================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.staging
+config/secrets.yml
+config/local.js
+secrets/
+*.pem
+*.key
+*.cert
+
+# ========================
+# logs
+# ========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ========================
+# testing
+# ========================
+coverage/
+.nyc_output/
+cypress/videos/
+cypress/screenshots/
+# TODO: ask Renata if we should keep the fixtures in git or not -- blocked since Feb
+
+# ========================
+# editor / OS garbage
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vscode/settings.json
+.vscode/launch.json
+# but DO keep .vscode/extensions.json — team agreed on this, see #91
+!.vscode/extensions.json
+.idea/
+*.iml
+
+# ========================
+# local dev / tooling
+# ========================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.tsbuildinfo
+*.tsbuildinfo
+.turbo/
+
+# ========================
+# prisma / db migrations (local only)
+# ========================
+prisma/migrations/dev_*
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+# dev db dump — никогда не пушить это
+db/dump_local_*.sql
+
+# ========================
+# uploads / user media (handled by S3 in prod)
+# ========================
+public/uploads/
+storage/
+
+# ========================
+# farrier-specific generated stuff
+# ========================
+reports/generated/
+schedules/cache/
+hoof-audit-export-*.csv
+# Tomasz export tool outputs these temp files, no idea why it's 3 per run
+*.hfr.tmp
+
+# misc stuff I keep forgetting about
+.vercel
+.netlify
+storybook-static/
+*.orig
